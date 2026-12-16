@@ -17,10 +17,10 @@ description: "Use when the user asks to initialize a new project, set up reposit
 
 ### 阶段一：初始化（本 skill 执行）
 
-此时不知道需求、不知道技术栈，只创建以下内容：
+此时不知道需求、不知道技术栈，只创建以下内容。模板与清单在 `references/templates.md`，执行前先读取：
 
-1. **`docs/decisions/README.md`** — ADR 索引与格式模板（见附录 A）
-2. **`docs/devlogs/README.md`** — 开发日志索引（见附录 B）
+1. **`docs/decisions/README.md`** — ADR 索引与格式模板（附录 A）
+2. **`docs/devlogs/README.md`** — 开发日志索引（附录 B）
 3. **GitHub 标签**（先与用户确认是否使用 Issue 追踪，完整清单见附录 C）
 4. **最小 README.md** — 只包含项目名称和一句话定位（从用户描述中提炼），不预设技术栈内容。**在文件末尾加一行标记 `<!-- project-init: stage=1 -->`**，用于让 `requirement-intake` 识别"阶段一刚完成"
 5. **初始提交**（推送前先与用户确认）
@@ -72,43 +72,6 @@ description: "Use when the user asks to initialize a new project, set up reposit
 - 阶段一严禁创建任何依赖技术栈的目录（如 `src/`、`cmd/`）或文件。
 - 如果用户在初始化时已经明确说了技术栈和需求，可以询问是否直接进入阶段二（见「阶段二 · 进入方式」路径 2）。
 
-## 附录 A：ADR 模板
+## 附录
 
-```markdown
-# 决策记录（ADR）
-
-本目录存放项目开发过程中的关键技术决策记录。
-
-## 文件命名规则
-NNNN-决策简述.md
-
-## ADR 格式模板
-# NNNN - 决策标题
-- **日期**：YYYY-MM-DD
-- **状态**：已采纳 / 已废弃 / 已替换
-- **背景**：为什么需要做这个决策
-- **决策**：选了什么方案
-- **理由**：为什么选这个方案而不是其他方案
-- **影响**：对项目架构或后续开发的影响
-```
-
-## 附录 B：开发日志模板
-
-```markdown
-# 开发日志
-
-本目录存放每个开发任务的具体实施记录。
-
-## 文件命名规则
-YYYY-MM-DD-issue编号-任务简述.md
-```
-
-## 附录 C：GitHub 标签清单
-
-```bash
-gh label create "requirement" --description "需求任务" --color 76D7C4
-gh label create "implementation" --description "编码实现任务" --color E74C3C
-gh label create "research" --description "调研任务" --color 7057FF
-```
-
-阶段标签（如 `phase-1` / `phase-2`）根据项目实际需要后续创建，先与用户确认。
+模板与清单见 `references/templates.md`（附录 A：ADR 模板、附录 B：开发日志模板、附录 C：GitHub 标签清单）。
