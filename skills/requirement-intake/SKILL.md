@@ -21,6 +21,13 @@ description: "Use when the user proposes a new feature, requirement, or function
 - 优先级：是紧急需求还是可以排在后续迭代
 - 是否需要调研：如果某些不确定项需要外部信息（API 文档、工具能力验证、技术可行性）才能确定，标记为"需调研"
 
+**技术栈确认（阶段二触发条件）**：如果项目尚未创建目录结构和 AGENTS.md（即 `project-init` 阶段一刚完成，还没有进入阶段二），此时必须额外询问用户：
+
+- **问题：项目使用什么技术栈？**（如 Go / Node.js / Python 等，给选项 + 推荐）
+- **问题：项目采用什么组织形式？**（单体应用 / 微服务 / CLI 工具 / Web 全栈等，给选项 + 推荐）
+
+这两项确认后，触发 `project-init` 阶段二：创建目录结构和 AGENTS.md（参见 `project-init` skill 的两阶段流程）。如果项目已完成阶段二（目录结构和 AGENTS.md 已存在），跳过此步骤。
+
 ### 第二步：提出方案供选择
 
 将不确定项整理为明确的选项，每个问题提供：
@@ -55,6 +62,13 @@ description: "Use when the user proposes a new feature, requirement, or function
 2. **拆解子 Issue**：如果需求复杂，拆解为多个子需求任务，每个子 Issue 标签为 `requirement`
 3. **建立依赖**：用 `gh issue edit <子> --parent <父>` 设置父子关系，用 `gh issue edit <子> --add-blocked-by <前置>` 声明依赖关系
 4. **调研任务**：对于标记为"需调研"的不确定项，创建独立的调研 Issue（标签 `research`），内容包含调研目标、候选方案、产出要求。调研完成后将结论写回相关 Issue 的正文中。
+
+**技术栈确认（阶段二触发条件）**：如果项目尚未创建目录结构和 AGENTS.md（即 `project-init` 阶段一刚完成，还没有进入阶段二），此时必须额外询问用户：
+
+- **问题：项目使用什么技术栈？**（如 Go / Node.js / Python 等，给选项 + 推荐）
+- **问题：项目采用什么组织形式？**（单体应用 / 微服务 / CLI 工具 / Web 全栈等，给选项 + 推荐）
+
+这两项确认后，触发 `project-init` 阶段二：创建目录结构和 AGENTS.md（参见 `project-init` skill 的两阶段流程）。如果项目已完成阶段二（目录结构和 AGENTS.md 已存在），跳过此步骤。
 5. **完成后汇报**：向用户展示完整的 Issue 树（编号、标题、依赖关系），确认无误
 
 ### Issue 生命周期
