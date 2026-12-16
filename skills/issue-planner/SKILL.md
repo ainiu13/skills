@@ -1,6 +1,6 @@
 ﻿---
 name: issue-planner
-description: See plugin description
+description: "Use when the user asks what to do next, requests task priority recommendations, or asks which issue to implement - such as saying 下一步, 接下来做啥, 推荐任务, or 该做哪个issue. Triggers whenever the user needs guidance on task ordering based on GitHub Issue dependencies."
 ---
 
 # Issue Planner
@@ -38,5 +38,7 @@ description: See plugin description
 - 不要在用户未确认前自动开始实现任何任务。
 - 检查 Issue 状态时使用 `--state open`，避免推荐已完成的任务。
 - 不硬编码仓库地址，始终使用当前工作目录的仓库。
+
+
 
 

@@ -1,6 +1,6 @@
 ﻿---
 name: issue-manager
-description: See plugin description
+description: "Use when creating, editing, querying, or closing GitHub Issues, setting up parent-child issue relationships, declaring dependencies between issues, or recording development logs after completing tasks. Triggers on mentions of creating/closing issues, task tracking, or issue dependency management."
 ---
 
 # Issue Manager
@@ -48,4 +48,6 @@ description: See plugin description
 - 使用用户偏好的语言。
 - 不硬编码仓库地址，始终使用当前工作目录的仓库。
 - 创建 Issue 前必须经用户确认（由 `requirement-intake` skill 处理确认流程）。
+
+
 

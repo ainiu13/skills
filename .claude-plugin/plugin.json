@@ -1,0 +1,20 @@
+﻿{
+  "name": "dev-workflow",
+  "description": "Development workflow skills: requirement intake with option-based confirmation, issue planning, issue management with dependencies, and project initialization.",
+  "version": "1.0.0",
+  "author": {
+    "name": "ainiu13",
+    "url": "https://github.com/ainiu13"
+  },
+  "homepage": "https://github.com/ainiu13/skills",
+  "repository": "https://github.com/ainiu13/skills",
+  "license": "MIT",
+  "keywords": [
+    "skills",
+    "issue",
+    "github",
+    "planning",
+    "workflow",
+    "project-management"
+  ]
+}

@@ -1,6 +1,6 @@
 ﻿---
 name: requirement-intake
-description: See plugin description
+description: "Use when the user proposes a new feature, requirement, or functionality request - such as saying 我想加, 有个需求, 帮我实现, or 新功能. Triggers before any Issue is created: analyzes the request, presents options with recommendations, and waits for explicit user confirmation before proceeding."
 ---
 
 # Requirement Intake
@@ -75,5 +75,7 @@ description: See plugin description
 - 如果用户的需求非常明确没有歧义，可以跳过第二步直接确认："需求清晰，我准备创建 XX 类型的 Issue，确认吗？"
 - 如果需求涉及多个模块，建议拆解为父子 Issue，先让用户确认拆解方式再创建。
 - 不要在用户未确认前自动创建任何 Issue。
+
+
 
 

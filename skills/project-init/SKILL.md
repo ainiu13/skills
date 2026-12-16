@@ -1,6 +1,6 @@
 ﻿---
 name: project-init
-description: See plugin description
+description: "Use when the user asks to initialize a new project, set up repository infrastructure, or bootstrap a fresh codebase - such as saying 初始化项目, 新项目, or 搭架子. Triggers when directory structure, AGENTS.md, ADR templates, or GitHub labels need to be created for the first time."
 ---
 
 # Project Init
@@ -100,4 +100,6 @@ git push origin main
 - 使用用户偏好的语言交流。
 - 不硬编码仓库地址，始终使用当前工作目录的仓库。
 - 初始化完成后，告知用户后续可通过 `requirement-intake` skill 提出新需求，通过 `issue-planner` skill 查看下一步建议。
+
+
 
