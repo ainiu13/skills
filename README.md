@@ -13,28 +13,20 @@
 
 ## 使用方式
 
-### 方式一：直接安装到 Codex
+将 skill 目录复制到 Codex 的 skills 安装目录（即你本机的 `.codex/skills/` 路径，具体位置因环境而异）。
 
-将 skill 目录复制或链接到 Codex 的 skills 目录：
-
-```
-C:\Users\aojia\.codex\skills\
-```
-
-例如（Windows）：
+例如：
 
 ```powershell
-Copy-Item -Path "D:\work\skills\issue-planner" -Destination "C:\Users\aojia\.codex\skills\issue-planner" -Recurse
+Copy-Item -Path ".\issue-planner" -Destination "<你的codex-skills目录>\issue-planner" -Recurse
 ```
 
-### 方式二：在对话中用触发短语
-
-将 skill 安装后，对话中使用自然语言触发即可（不需要命令行调用）。
+安装后，对话中使用触发短语即可自动调用对应 skill。
 
 ## 更新流程
 
 1. 在本仓库修改 skill 文件
-2. 同步到 `C:\Users\aojia\.codex\skills\` 对应目录
+2. 同步到你的 Codex skills 安装目录
 3. 提交推送
 
 ## 注意事项
