@@ -1,6 +1,6 @@
-﻿---
+---
 name: issue-planner
-description: "Use when the user asks what to do next, requests task priority recommendations, or asks which issue to implement - such as saying 下一步, 接下来做啥, 推荐任务, or 该做哪个issue. Triggers whenever the user needs guidance on task ordering based on GitHub Issue dependencies."
+description: "Use when the user asks what to do next, requests task priority recommendations, or asks which issue to implement - such as saying 下一步, 接下来做啥, 推荐任务, or 该做哪个issue."
 ---
 
 # Issue Planner
@@ -12,8 +12,8 @@ description: "Use when the user asks what to do next, requests task priority rec
 ## 步骤
 
 1. **确认当前仓库**：运行 `git remote get-url origin` 获取当前工作目录的远程仓库地址。如果是 SSH 格式（如 `git@github.com:owner/repo.git`），提取 `owner/repo` 作为 repo 参数。
-2. **检查当前 Issue 状态**：运行 `gh issue list --state open` 查看未完成的 Issue（自动使用当前仓库）。
-3. **检查依赖关系**：运行 `gh issue view <编号> --json body -q .body`，在正文中查找"前置依赖"或"依赖关系"部分。也可以用 `gh issue view <编号> --json blockedBy -q .blockedBy` 获取结构化阻塞关系。
+2. **检查当前 Issue 状态**：运行 `gh issue list --state open --limit 200` 查看未完成的 Issue（自动使用当前仓库；`--limit 200` 避免分页漏看）。
+3. **检查依赖关系**：主路径为运行 `gh issue view <编号> --json body -q .body`，在正文中查找"前置依赖"或"依赖关系"部分（文本约定适用于所有仓库）。可选增强：`gh issue view <编号> --json blockedBy -q .blockedBy` 获取结构化阻塞关系（旧版 GitHub Enterprise 或未启用该功能的仓库会报错，报错时忽略即可）。
 4. **筛选候选任务**：找出所有前置依赖已完成（对应 Issue 已关闭）的任务。
 5. **生成建议**：按以下优先级排序：
    - 能尽快产生实际价值的任务 > 基础设施优化
@@ -38,7 +38,4 @@ description: "Use when the user asks what to do next, requests task priority rec
 - 不要在用户未确认前自动开始实现任何任务。
 - 检查 Issue 状态时使用 `--state open`，避免推荐已完成的任务。
 - 不硬编码仓库地址，始终使用当前工作目录的仓库。
-
-
-
-
+- 异常降级：`gh` 未登录（提示用户运行 `gh auth login`）、仓库无远程（提示用户确认）、仓库未启用 Issue 追踪（降级为读取 `docs/TASKS.md` 维护任务清单）。

@@ -1,6 +1,6 @@
-﻿---
+---
 name: project-init
-description: "Use when the user asks to initialize a new project, set up repository infrastructure, or bootstrap a fresh codebase - such as saying 初始化项目, 新项目, or 搭架子. Triggers when ADR templates, devlog structure, GitHub labels, or repo management infrastructure need to be created for the first time."
+description: "Use when the user asks to initialize a new project, set up repository infrastructure, or bootstrap a fresh codebase - such as saying 初始化项目, 新项目, or 搭架子."
 ---
 
 # Project Init
@@ -21,7 +21,7 @@ description: "Use when the user asks to initialize a new project, set up reposit
 
 1. **`docs/decisions/README.md`** — ADR 索引与格式模板（见附录 A）
 2. **`docs/devlogs/README.md`** — 开发日志索引（见附录 B）
-3. **GitHub 标签**（先与用户确认是否使用 Issue 追踪）
+3. **GitHub 标签**（先与用户确认是否使用 Issue 追踪，完整清单见附录 C）
 4. **最小 README.md** — 只包含项目名称和一句话定位（从用户描述中提炼），不预设技术栈内容
 5. **初始提交**（推送前先与用户确认）
 
@@ -31,7 +31,9 @@ description: "Use when the user asks to initialize a new project, set up reposit
 
 ### 阶段二：项目结构（由第一个需求触发）
 
-当第一个需求经 `requirement-intake` 确认后，此时已知道技术栈和项目形态，再创建：
+**触发方式**：本阶段不会自动执行。当 `requirement-intake` 在第一个需求确认中识别到"技术栈确认"条件（`docs/decisions/README.md` 存在且 `AGENTS.md` 不存在）时，由 AI 明确调用本 skill 并执行本阶段。若仓库已有成熟的 AGENTS.md（老项目），不适用本阶段。
+
+此时已知道技术栈和项目形态，再创建：
 
 1. **目录结构** — 根据确认的技术栈和需求提出建议结构（如 Go 项目：`cmd/` `internal/` `pkg/` `configs/` `tests/`），让用户确认或调整后创建。
 
@@ -62,6 +64,16 @@ description: "Use when the user asks to initialize a new project, set up reposit
 - 不硬编码仓库地址，始终使用当前工作目录的仓库。
 - 阶段一严禁创建任何依赖技术栈的目录（如 `src/`、`cmd/`）或文件。
 - 如果用户在初始化时已经明确说了技术栈和需求，可以询问是否直接进入阶段二。
+
+## 附录 C：GitHub 标签清单
+
+```bash
+gh label create "requirement" --description "需求任务" --color 76D7C4
+gh label create "implementation" --description "编码实现任务" --color E74C3C
+gh label create "research" --description "调研任务" --color 7057FF
+```
+
+阶段标签（如 `phase-1` / `phase-2`）根据项目实际需要后续创建，先与用户确认。
 
 ## 附录 A：ADR 模板
 

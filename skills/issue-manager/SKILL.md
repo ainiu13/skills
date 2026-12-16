@@ -1,6 +1,6 @@
-﻿---
+---
 name: issue-manager
-description: "Use when creating, editing, querying, or closing GitHub Issues, setting up parent-child issue relationships, declaring dependencies between issues, or recording development logs after completing tasks. Triggers on mentions of creating/closing issues, task tracking, or issue dependency management."
+description: "Use when creating, editing, querying, or closing GitHub Issues - such as saying 关闭issue, 创建issue, or 任务. Also use when setting up parent-child issue relationships or recording development logs after completing tasks."
 ---
 
 # Issue Manager
@@ -41,6 +41,7 @@ description: "Use when creating, editing, querying, or closing GitHub Issues, se
 
 - 关闭前在正文末尾追加"实现总结"章节（如果是 implementation 类型）或"讨论结果"章节（如果是 requirement 类型）
 - 关闭后在 `docs/devlogs/` 写开发日志（如果是 implementation 类型），命名规则：`YYYY-MM-DD-issue编号-任务简述.md`
+- 完整的 Issue 生命周期（讨论 → 关闭 → 创建 implementation → 写 devlog）以 `skills/requirement-intake/SKILL.md` 的"Issue 生命周期"章节为唯一事实来源，此处不重复
 - 讨论结果记录规则：纯需求细节写在 Issue 正文；重要决策写 ADR（`docs/decisions/`），正文引用 ADR 路径
 
 ## 注意事项
@@ -48,6 +49,4 @@ description: "Use when creating, editing, querying, or closing GitHub Issues, se
 - 使用用户偏好的语言。
 - 不硬编码仓库地址，始终使用当前工作目录的仓库。
 - 创建 Issue 前必须经用户确认（由 `requirement-intake` skill 处理确认流程）。
-
-
-
+- 异常降级：`gh` 未登录（提示用户运行 `gh auth login`）、仓库无远程（提示用户确认是否新建仓库）、仓库未启用 Issue 追踪（降级为在 `docs/TASKS.md` 维护任务清单，格式与 Issue 正文要求一致）。

@@ -1,4 +1,4 @@
-﻿# Skills 仓库指南
+# Skills 仓库指南
 
 ## 仓库概述
 
@@ -14,7 +14,6 @@ skills/                      ← 所有 skill 目录（每个 skill 一个子目
 .codex-plugin/plugin.json   ← Codex plugin 清单
 .claude-plugin/plugin.json  ← Claude Code plugin 清单
 .claude-plugin/marketplace.json ← Claude Code marketplace 清单
-assets/                     ← 图标和静态资源
 AGENTS.md                   ← 本文件
 README.md                   ← 用户文档
 ```

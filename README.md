@@ -1,4 +1,4 @@
-﻿# Dev Workflow Skills
+# Dev Workflow Skills
 
 自定义 AI skills，打包为 plugin 供 Codex、Claude Code 等运行时安装。
 
@@ -28,16 +28,14 @@ assets/
 
 ### Claude Code（plugin 方式，推荐）
 
-```bash
-claude plugin add ainiu13/skills
-```
-
-或添加 marketplace 后安装：
+添加 marketplace 后安装（Claude Code v2+ 语法）：
 
 ```bash
 claude plugin marketplace add ainiu13/skills
-claude plugin install dev-workflow
+claude plugin install dev-workflow@ainiu13-skills
 ```
+
+> 注：不同版本的 `claude plugin` 子命令语法可能不同，以你本机 `claude plugin --help` 的输出为准。
 
 ### Codex（skills 目录方式）
 
