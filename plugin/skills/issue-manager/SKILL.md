@@ -1,4 +1,9 @@
-﻿# Issue Manager
+﻿---
+name: issue-manager
+description: See plugin description
+---
+
+# Issue Manager
 
 触发短语：用户提到`issue`、`关闭issue`、`创建issue`、`任务`时，自动使用此技能。
 

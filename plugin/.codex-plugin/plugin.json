@@ -1,0 +1,35 @@
+﻿{
+  "name": "dev-workflow",
+  "version": "1.0.0",
+  "description": "Development workflow skills: requirement intake, issue planning, issue management, project initialization.",
+  "author": {
+    "name": "ainiu13",
+    "url": "https://github.com/ainiu13"
+  },
+  "repository": "https://github.com/ainiu13/skills",
+  "license": "MIT",
+  "keywords": [
+    "issue",
+    "github",
+    "planning",
+    "workflow",
+    "project-management"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Dev Workflow",
+    "shortDescription": "Development workflow automation",
+    "longDescription": "Provides skills for managing development workflows: analyzing requirements with option-based confirmation, planning which issue to implement next, managing GitHub issues with dependencies, and initializing new projects with standardized structure.",
+    "developerName": "ainiu13",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive"
+    ],
+    "defaultPrompt": [
+      "下一步该做什么",
+      "我想加一个新功能",
+      "帮我初始化一个新项目"
+    ],
+    "brandColor": "#0EA5E9"
+  }
+}

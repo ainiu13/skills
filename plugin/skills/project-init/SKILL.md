@@ -1,4 +1,9 @@
-﻿# Project Init
+﻿---
+name: project-init
+description: See plugin description
+---
+
+# Project Init
 
 触发短语：用户说`初始化项目`、`新项目`、`搭架子`时，自动使用此技能。
 

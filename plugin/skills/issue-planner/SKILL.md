@@ -1,4 +1,9 @@
-﻿# Issue Planner
+﻿---
+name: issue-planner
+description: See plugin description
+---
+
+# Issue Planner
 
 触发短语：用户说`下一步`、`接下来做啥`、`推荐任务`、`该做哪个issue`时，自动使用此技能。
 

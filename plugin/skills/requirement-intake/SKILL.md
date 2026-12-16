@@ -1,4 +1,9 @@
-﻿# Requirement Intake
+﻿---
+name: requirement-intake
+description: See plugin description
+---
+
+# Requirement Intake
 
 触发短语：用户说`需求`、`我想加`、`我想做一个`、`帮我实现`、`新功能`时，自动使用此技能。
 
