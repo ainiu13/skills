@@ -26,23 +26,45 @@ assets/
 
 ## 安装
 
-### Codex
+### Claude Code（plugin 方式，推荐）
 
-方式一：将整个仓库作为 plugin 安装（含 `.codex-plugin/plugin.json`）。
-
-方式二：直接复制 skill 目录到本机 skills 路径：
-
-```powershell
-Copy-Item -Path ".\skills\issue-planner" -Destination "<你的codex-skills目录>\issue-planner" -Recurse
+```bash
+claude plugin add ainiu13/skills
 ```
 
-### Claude Code
+或添加 marketplace 后安装：
 
-方式一：将 `.claude-plugin/` 作为 plugin 安装。
+```bash
+claude plugin marketplace add ainiu13/skills
+claude plugin install dev-workflow
+```
 
-方式二：复制 `skills/<skill-name>/` 到项目的 `.claude/skills/<skill-name>/` 或全局 `~/.claude/skills/<skill-name>/`。
+### Codex（skills 目录方式）
+
+将 `skills/` 下的各 skill 目录复制到 Codex 的 skills 安装目录（本机 `.codex/skills/` 路径）：
+
+```powershell
+# 单个 skill
+Copy-Item -Path ".\skills\issue-planner" -Destination "<codex-skills目录>\issue-planner" -Recurse
+
+# 全部 skills（在仓库根目录执行）
+Get-ChildItem .\skills -Directory | ForEach-Object {
+    Copy-Item $_.FullName -Destination "<codex-skills目录>\$($_.Name)" -Recurse -Force
+}
+```
+
+Codex 也可以识别 `~/.agents/skills/` 作为跨运行时的通用 skills 路径。
+
+### 通用（任意运行时）
+
+大多数 AI 编码运行时（Codex、Copilot CLI、Gemini CLI 等）都支持 `~/.agents/skills/` 作为通用 skills 目录。将 skill 目录复制到该路径即可跨工具复用。
 
 安装后，对话中使用触发短语即可自动调用对应 skill。
+
+## 卸载
+
+- Claude Code：`claude plugin uninstall dev-workflow`
+- 手动安装：删除对应 skills 目录下的 skill 文件夹
 
 ## 贡献
 
