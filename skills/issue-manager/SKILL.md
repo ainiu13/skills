@@ -40,8 +40,9 @@ description: "Use when creating, editing, querying, or closing GitHub Issues - s
 ## 关闭 Issue
 
 - 关闭前在正文末尾追加"实现总结"章节（如果是 implementation 类型）或"讨论结果"章节（如果是 requirement 类型）
-- 关闭后在 `docs/devlogs/` 写开发日志（如果是 implementation 类型），命名规则：`YYYY-MM-DD-issue编号-任务简述.md`
-- 完整的 Issue 生命周期（讨论 → 关闭 → 创建 implementation → 写 devlog）以 `skills/requirement-intake/SKILL.md` 的"Issue 生命周期"章节为唯一事实来源，此处不重复
+- **requirement 类型关闭后必须创建实现 Issue**：无论用户怎么说、走哪条路径关闭的，都要在同一次操作里创建对应的 `implementation` Issue（除非已有实现 Issue 指向它）。这是无条件规则，不依赖任何特定措辞
+- 关闭后写开发日志（如果是 implementation 类型），命名规则：`YYYY-MM-DD-issue编号-任务简述.md`
+- 完整的 Issue 生命周期以 `requirement-intake` skill 的「Issue 生命周期」章节为唯一事实来源，此处不重复
 - 讨论结果记录规则：纯需求细节写在 Issue 正文；重要决策写 ADR（`docs/decisions/`），正文引用 ADR 路径
 
 ## 注意事项

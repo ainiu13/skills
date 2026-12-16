@@ -21,15 +21,6 @@ description: "Use when the user proposes a new feature, requirement, or function
 - 优先级：是紧急需求还是可以排在后续迭代
 - 是否需要调研：如果某些不确定项需要外部信息（API 文档、工具能力验证、技术可行性）才能确定，标记为"需调研"
 
-## 技术栈确认（阶段二触发条件）
-
-如果 `docs/decisions/README.md` 存在且 `AGENTS.md` 不存在（即 `project-init` 阶段一刚完成，还没有进入阶段二），此时必须额外询问用户：
-
-- **问题：项目使用什么技术栈？**（如 Go / Node.js / Python 等，给选项 + 推荐）
-- **问题：项目采用什么组织形式？**（单体应用 / 微服务 / CLI 工具 / Web 全栈等，给选项 + 推荐）
-
-这两项确认后，**调用 `project-init` skill 的阶段二**（创建目录结构和 AGENTS.md，详见 `skills/project-init/SKILL.md` 的"阶段二"章节）。如果 `AGENTS.md` 已存在，跳过此步骤。
-
 ### 第二步：提出方案供选择
 
 将不确定项整理为明确的选项，每个问题提供：
@@ -56,7 +47,23 @@ description: "Use when the user proposes a new feature, requirement, or function
 - 如果用户选了非推荐项，不要质疑，直接按用户选择执行
 - 如果用户回复"就用推荐项"，按所有推荐项执行
 
-### 第四步：确认后创建 Issue 树
+### 第四步：技术栈确认（条件触发）
+
+仅当同时满足以下两个条件时才执行本步，否则整步跳过：
+
+- 项目根 `README.md` 含标记行 `<!-- project-init: stage=1 -->`
+- `AGENTS.md` 不存在
+
+该标记由 `project-init` 阶段一写入、阶段二完成后删除，因此本步只针对"阶段一刚完成、还没进入阶段二"的项目；已有 `AGENTS.md` 或使用 ADR 的老仓库不会命中。
+
+满足条件时必须额外询问用户：
+
+- **问题：项目使用什么技术栈？**（如 Go / Node.js / Python 等，给选项 + 推荐）
+- **问题：项目采用什么组织形式？**（单体应用 / 微服务 / CLI 工具 / Web 全栈等，给选项 + 推荐）
+
+这两项确认后，载入 `project-init` skill 并执行其「阶段二」章节（创建目录结构与 AGENTS.md）。不要在本 skill 里复述阶段二的细节。
+
+### 第五步：确认后创建 Issue 树
 
 经用户确认后，按以下规则创建 Issue 结构：
 
@@ -76,7 +83,8 @@ description: "Use when the user proposes a new feature, requirement, or function
   - **写入 Issue 正文**：只改文案、功能开关、UI 布局等实现层面的小决策，不改动对外接口、依赖或跨模块结构。
   - **写入 ADR（`docs/decisions/`）**：改动对外接口、增删依赖、跨模块结构、技术方案选型。同时在 Issue 正文的"讨论结果"章节中引用该 ADR 文件路径。
 - 该 requirement Issue 关闭时，正文已包含完整的讨论结果记录（纯需求细节在正文中，重要决策引用 ADR），供后续编码实现时参考。
-- 收尾触发：当用户说"确认，关闭该需求"（或等价表述，表明所有不确定项均已确认）时，关闭该 requirement Issue，并创建对应的编码实现 Issue（标签 `implementation`）。如果讨论中有重要决策产生了 ADR，在 implementation Issue 正文中引用该 ADR 文件路径；纯需求细节则直接写在 implementation Issue 正文中。
+- 收尾规则（无条件，不依赖特定措辞）：任何 `requirement` 类型的 Issue 关闭后——无论由哪条路径关闭——都必须创建对应的编码实现 Issue（标签 `implementation`），除非已有实现 Issue 指向它。如果讨论中有重要决策产生了 ADR，在 implementation Issue 正文中引用该 ADR 文件路径；纯需求细节则直接写在 implementation Issue 正文中。
+- 实现 Issue 完成后关闭时，在 `docs/devlogs/` 写开发日志，命名规则 `YYYY-MM-DD-issue编号-任务简述.md`（模板见 `project-init` skill 附录 B）。
 
 ### 注意事项
 

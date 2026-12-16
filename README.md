@@ -12,7 +12,7 @@ skills/                      ← 所有 skill
   requirement-intake/
 .codex-plugin/plugin.json   ← Codex plugin 清单
 .claude-plugin/             ← Claude Code plugin 清单 + marketplace
-assets/
+.gitignore
 ```
 
 ## Skills 列表
@@ -32,10 +32,10 @@ assets/
 
 ```bash
 claude plugin marketplace add ainiu13/skills
-claude plugin install dev-workflow@ainiu13-skills
+claude plugin install dev-workflow@dev-workflow
 ```
 
-> 注：不同版本的 `claude plugin` 子命令语法可能不同，以你本机 `claude plugin --help` 的输出为准。
+> marketplace 名称取自 `.claude-plugin/marketplace.json` 的 `name` 字段（`dev-workflow`，不是仓库名）。不同版本的 `claude plugin` 子命令语法可能不同，以你本机 `claude plugin --help` 的输出为准。
 
 ### Codex（skills 目录方式）
 

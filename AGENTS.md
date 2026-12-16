@@ -16,6 +16,7 @@ skills/                      ← 所有 skill 目录（每个 skill 一个子目
 .claude-plugin/marketplace.json ← Claude Code marketplace 清单
 AGENTS.md                   ← 本文件
 README.md                   ← 用户文档
+.gitignore
 ```
 
 ## SKILL.md 规范
@@ -67,4 +68,5 @@ description: Use when [具体触发条件和场景]
 - 使用用户偏好的语言
 - 所有文档不包含机器特定路径（如个人用户目录）
 - 每个 skill 必须有 `SKILL.md` 作为入口
+- 跨 skill 引用一律按 skill 名（如"`project-init` skill 的阶段二"），**不要写仓库内相对路径**——skill 安装到使用方环境后是 `~/.claude/skills/<name>/` 或 `~/.agents/skills/<name>/`，仓库路径不存在
 - 重要决策（跨 skill 的架构变更）需创建 ADR，存放在使用方项目的 `docs/decisions/`，不在本仓库重复
