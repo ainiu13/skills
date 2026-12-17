@@ -1,12 +1,13 @@
-# Project Init 模板
+﻿# Project Init 模板
 
 `project-init` 阶段一创建管理基础设施时使用。本文件内容原样写入使用方项目。
 
 ## 附录 A：ADR 模板
 
-写入 `docs/decisions/README.md`：
+写入 `docs/decisions/README.md`（文件第一行加标记 `<!-- project-init: stage=1 -->`，阶段二完成后删除）：
 
 ```markdown
+<!-- project-init: stage=1 -->
 # 决策记录（ADR）
 
 本目录存放项目开发过程中的关键技术决策记录。
@@ -37,14 +38,20 @@ NNNN-决策简述.md
 YYYY-MM-DD-issue编号-任务简述.md
 ```
 
-## 附录 C：GitHub 标签清单
+## 附录 C：Issue 标签清单
 
-阶段一确认使用 Issue 追踪后，在目标仓库执行：
+阶段一确认使用 Issue 追踪后，在目标仓库执行。根据仓库远程地址选择平台（GitHub 用 `gh`，GitLab 用 `glab`）：
 
 ```bash
+# GitHub
 gh label create "requirement" --description "需求任务" --color 76D7C4
 gh label create "implementation" --description "编码实现任务" --color E74C3C
 gh label create "research" --description "调研任务" --color 7057FF
+
+# GitLab
+glab label create --name "requirement" --description "需求任务" --color "#76D7C4"
+glab label create --name "implementation" --description "编码实现任务" --color "#E74C3C"
+glab label create --name "research" --description "调研任务" --color "#7057FF"
 ```
 
 阶段标签（如 `phase-1` / `phase-2`）根据项目实际需要后续创建，先与用户确认。

@@ -1,17 +1,21 @@
----
+﻿---
 name: issue-manager
-description: "Use when creating, editing, querying, or closing GitHub Issues - such as saying 关闭issue, 创建issue, or 任务. Also use when setting up parent-child issue relationships or recording development logs after completing tasks."
+description: "Use when creating, editing, or closing GitHub or GitLab Issues, or setting up parent-child issue relationships and dependencies - such as saying 创建issue, 关闭issue, or 加个依赖."
 ---
 
 # Issue Manager
 
-触发短语：用户提到`issue`、`关闭issue`、`创建issue`、`任务`时，自动使用此技能。
+当需要创建、编辑或关闭 GitHub / GitLab Issue，或设置 Issue 依赖关系时使用此技能。适用于任何仓库。
 
-当需要创建、编辑、查询、关闭 GitHub Issue 时使用此技能。适用于任何仓库。
+触发条件见 frontmatter description。
+
+## 平台适配
+
+根据仓库远程地址判断 Issue 平台，CLI 命令对照见 `requirement-intake` skill 的「平台适配」章节。GitHub 用 `gh`，GitLab 用 `glab`；GitLab 原生不支持 Issue 父子关系，改用正文链接约定。
 
 ## Issue 类型与标签
 
-任务类型通过标签区分（如果仓库中不存在这些标签，先用 `gh label create` 创建）：
+任务类型通过标签区分（如果仓库中不存在这些标签，先用对应平台的命令创建）：
 
 - `requirement`（需求任务）：描述"做什么"和"为什么"，不涉及具体代码结构
 - `implementation`（编码实现任务）：描述"怎么做"，包含文件路径、接口设计、实现细节
@@ -33,21 +37,16 @@ description: "Use when creating, editing, querying, or closing GitHub Issues - s
 
 - 父 Issue：定义整体目标和验收标准
 - 子 Issue：可独立完成的原子任务
-- 设置父子关系：`gh issue edit <子编号> --parent <父编号>`
-- 声明依赖：`gh issue edit <子编号> --add-blocked-by <前置编号>`
+- 设置父子关系和依赖声明：按 `requirement-intake` skill 的「平台适配」章节选择命令
 - 无前置依赖的子 Issue 可在独立会话中实施
 
 ## 关闭 Issue
 
-- 关闭前在正文末尾追加"实现总结"章节（如果是 implementation 类型）或"讨论结果"章节（如果是 requirement 类型）
-- **requirement 类型关闭后必须创建实现 Issue**：无论用户怎么说、走哪条路径关闭的，都要在同一次操作里创建对应的 `implementation` Issue（除非已有实现 Issue 指向它）。这是无条件规则，不依赖任何特定措辞
-- 关闭后写开发日志（如果是 implementation 类型），命名规则：`YYYY-MM-DD-issue编号-任务简述.md`
-- 完整的 Issue 生命周期以 `requirement-intake` skill 的「Issue 生命周期」章节为唯一事实来源，此处不重复
-- 讨论结果记录规则：纯需求细节写在 Issue 正文；重要决策写 ADR（`docs/decisions/`），正文引用 ADR 路径
+关闭前的收尾动作（追加章节、创建 implementation Issue、验收 checklist、写开发日志）以及需求变更/取消的处理规则，统一见 `requirement-intake` skill 的 `references/issue-lifecycle.md`（唯一事实来源），此处不重复。
 
 ## 注意事项
 
 - 使用用户偏好的语言。
 - 不硬编码仓库地址，始终使用当前工作目录的仓库。
 - 创建 Issue 前必须经用户确认（由 `requirement-intake` skill 处理确认流程）。
-- 异常降级：`gh` 未登录（提示用户运行 `gh auth login`）、仓库无远程（提示用户确认是否新建仓库）、仓库未启用 Issue 追踪（降级为在 `docs/TASKS.md` 维护任务清单，格式与 Issue 正文要求一致）。
+- 异常降级规则见 `requirement-intake` skill 的 `references/platform-adapters.md` 的「降级规则」章节。

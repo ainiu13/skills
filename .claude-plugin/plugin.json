@@ -1,7 +1,7 @@
-{
+﻿{
   "name": "dev-workflow",
-  "description": "Development workflow skills: requirement intake with option-based confirmation, issue planning, issue management with dependencies, and project initialization.",
-  "version": "1.0.0",
+  "description": "Development workflow skills for GitHub and GitLab: requirement intake with option-based confirmation, issue planning, issue management with dependencies, and project initialization.",
+  "version": "1.1.0",
   "author": {
     "name": "ainiu13",
     "url": "https://github.com/ainiu13"
@@ -13,6 +13,7 @@
     "skills",
     "issue",
     "github",
+    "gitlab",
     "planning",
     "workflow",
     "project-management"

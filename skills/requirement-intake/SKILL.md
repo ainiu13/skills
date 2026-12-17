@@ -1,13 +1,17 @@
----
+﻿---
 name: requirement-intake
-description: "Use when the user proposes a new feature, requirement, or functionality request - such as saying 我想加, 有个需求, 帮我实现, or 新功能. Triggers before any Issue is created for a new request."
+description: "Use when the user proposes a new feature, requirement, or functionality request - such as saying 我想加个功能, 有个新需求, 帮我设计一下, or 新需求. Triggers before any Issue is created for a new request."
 ---
 
 # Requirement Intake
 
-触发短语：用户说`需求`、`我想加`、`我想做一个`、`帮我实现`、`新功能`时，自动使用此技能。
-
 当用户提出新需求或功能请求时，使用此技能。核心原则：**未经用户明确确认，不得创建任何 Issue。**
+
+触发条件见 frontmatter description。
+
+## 平台适配
+
+根据仓库远程地址判断 Issue 平台（GitHub 用 `gh`，GitLab 用 `glab`）。命令对照表和降级规则见 `references/platform-adapters.md`（唯一事实来源），本 skill 及后续步骤中的 CLI 命令按检测到的平台选择对应实现。
 
 ## 流程
 
@@ -35,10 +39,6 @@ description: "Use when the user proposes a new feature, requirement, or function
 > - A. Telegram Bot — 部署简单，API 免费（推荐）
 > - B. Bark — 适合 iOS 用户，推送速度快
 > - C. 邮件 — 通用性最强但不够实时
->
-> **问题 2：是否需要支持多平台（不止 HackerOne）？**
-> - A. 仅 HackerOne，先跑通核心链路（推荐）
-> - B. 同时支持 Bugcrowd 和 Intigriti
 
 ### 第三步：等待确认
 
@@ -51,7 +51,7 @@ description: "Use when the user proposes a new feature, requirement, or function
 
 仅当同时满足以下两个条件时才执行本步，否则整步跳过：
 
-- 项目根 `README.md` 含标记行 `<!-- project-init: stage=1 -->`
+- 项目根 `docs/decisions/README.md` 的头部含标记 `<!-- project-init: stage=1 -->`
 - `AGENTS.md` 不存在
 
 该标记由 `project-init` 阶段一写入、阶段二完成后删除，因此本步只针对"阶段一刚完成、还没进入阶段二"的项目；已有 `AGENTS.md` 或使用 ADR 的老仓库不会命中。
@@ -69,27 +69,25 @@ description: "Use when the user proposes a new feature, requirement, or function
 
 1. **创建父 Issue**：整体需求和验收标准，标签为 `requirement`
 2. **拆解子 Issue**：如果需求复杂，拆解为多个子需求任务，每个子 Issue 标签为 `requirement`
-3. **建立依赖**：用 `gh issue edit <子> --parent <父>` 设置父子关系，用 `gh issue edit <子> --add-blocked-by <前置>` 声明依赖关系
+3. **建立依赖**：按 `references/platform-adapters.md` 的命令设置父子关系和依赖关系（GitLab 无原生父子关系时改用正文链接）
 4. **调研任务**：对于标记为"需调研"的不确定项，创建独立的调研 Issue（标签 `research`），内容包含调研目标、候选方案、产出要求。调研完成后将结论写回相关 Issue 的正文中。
-
 5. **完成后汇报**：向用户展示完整的 Issue 树（编号、标题、依赖关系），确认无误
+
+### 需求变更与取消
+
+- 需求变更：更新父 Issue 的范围和验收标准，经用户确认后调整子 Issue。
+- 需求取消：关闭相关 Issue 并注明原因，不创建 implementation Issue。
+- 详细规则见 `references/issue-lifecycle.md`（唯一事实来源）。
 
 ### Issue 生命周期
 
-- 子 Issue 创建后处于 open 状态，等待用户指定开始
-- 用户会询问"下一步做什么"，此时使用 skill `issue-planner` 推荐一个 Issue 编号
-- 用户确认要做某个 Issue 后，讨论需求细节：给出选项 + 推荐，所有不确定项经用户确认后，该 Issue 的需求讨论阶段完成。
-- 讨论结果的记录分两种情况（判定标准）：
-  - **写入 Issue 正文**：只改文案、功能开关、UI 布局等实现层面的小决策，不改动对外接口、依赖或跨模块结构。
-  - **写入 ADR（`docs/decisions/`）**：改动对外接口、增删依赖、跨模块结构、技术方案选型。同时在 Issue 正文的"讨论结果"章节中引用该 ADR 文件路径。
-- 该 requirement Issue 关闭时，正文已包含完整的讨论结果记录（纯需求细节在正文中，重要决策引用 ADR），供后续编码实现时参考。
-- 收尾规则（无条件，不依赖特定措辞）：任何 `requirement` 类型的 Issue 关闭后——无论由哪条路径关闭——都必须创建对应的编码实现 Issue（标签 `implementation`），除非已有实现 Issue 指向它。如果讨论中有重要决策产生了 ADR，在 implementation Issue 正文中引用该 ADR 文件路径；纯需求细节则直接写在 implementation Issue 正文中。
-- 实现 Issue 完成后关闭时，在 `docs/devlogs/` 写开发日志，命名规则 `YYYY-MM-DD-issue编号-任务简述.md`（模板见 `project-init` skill 附录 B）。
+完整生命周期规则（讨论结果记录、关闭后的收尾动作、验收 checklist、需求变更/取消）以 `references/issue-lifecycle.md` 为唯一事实来源，此处不重复。
 
-### 注意事项
+## 注意事项
 
 - 使用用户偏好的语言交流。
 - 不硬编码仓库地址，始终使用当前工作目录的仓库。
 - 如果用户的需求非常明确没有歧义，可以跳过第二步直接确认："需求清晰，我准备创建 XX 类型的 Issue，确认吗？"
 - 如果需求涉及多个模块，建议拆解为父子 Issue，先让用户确认拆解方式再创建。
 - 不要在用户未确认前自动创建任何 Issue。
+- CLI 不可用时的降级行为见 `references/platform-adapters.md` 的「降级规则」。

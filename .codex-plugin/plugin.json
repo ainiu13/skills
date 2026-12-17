@@ -1,7 +1,7 @@
-{
+﻿{
   "name": "dev-workflow",
-  "version": "1.0.0",
-  "description": "Development workflow skills: requirement intake, issue planning, issue management, project initialization.",
+  "version": "1.1.0",
+  "description": "Development workflow skills for GitHub and GitLab: requirement intake, issue planning, issue management, project initialization.",
   "author": {
     "name": "ainiu13",
     "url": "https://github.com/ainiu13"
@@ -11,6 +11,7 @@
   "keywords": [
     "issue",
     "github",
+    "gitlab",
     "planning",
     "workflow",
     "project-management"
@@ -19,7 +20,7 @@
   "interface": {
     "displayName": "Dev Workflow",
     "shortDescription": "Development workflow automation",
-    "longDescription": "Provides skills for managing development workflows: analyzing requirements with option-based confirmation, planning which issue to implement next, managing GitHub issues with dependencies, and initializing new projects with standardized structure.",
+    "longDescription": "Provides skills for managing development workflows on GitHub and GitLab: analyzing requirements with option-based confirmation, planning which issue to implement next, managing issues with dependencies, and initializing new projects with standardized structure.",
     "developerName": "ainiu13",
     "category": "Productivity",
     "capabilities": [
@@ -33,4 +34,3 @@
     "brandColor": "#0EA5E9"
   }
 }
-
